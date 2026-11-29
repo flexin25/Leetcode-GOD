@@ -2,14 +2,16 @@ class Solution {
 public:
     int maxProduct(vector<int>& nums) {
         int n = nums.size();
-        int prevMax = nums[0], prevMin = nums[0], ans = nums[0];
-        for(int i = 1; i < n; i++){
-            int newMax = max(nums[i], max(prevMax * nums[i], prevMin * nums[i]));
-            int newMin = min(nums[i], min(prevMax * nums[i], prevMin * nums[i]));
-            prevMax = newMax;
-            prevMin = newMin;
-            ans = max(ans, prevMax);
-        }       
-        return ans;
+        int prefix = 1; 
+        int suffix = 1;
+        int maxi = INT_MIN;
+        for(int i = 0; i < n; i++){
+            if(prefix == 0) prefix = 1;
+            if(suffix == 0) suffix = 1;
+            prefix *= nums[i];
+            suffix *= nums[n - i - 1];
+            maxi = max(maxi , max(prefix , suffix));
+        }
+        return maxi;
     }
 };
